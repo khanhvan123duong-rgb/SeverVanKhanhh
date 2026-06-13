@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: shop-vkhanh
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: BOT_TOKEN
+        value: 8986910167:AAE1VcSt2YAIAvMhOhfZATuy3hYkC8GKjGQ
+      - key: ADMIN_TG_ID
+        value: "8401914033"
+      - key: ADMIN_TG_USERNAME
+        value: anhnhoem002
+      - key: ADMIN_USER
+        value: vkhanh
+      - key: ADMIN_PASS
+        value: "2011"
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
